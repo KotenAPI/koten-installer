@@ -10,9 +10,9 @@ Unicode true
 !define COMPANY_NAME "Koten"
 !define PRODUCT_NAME "Koten"
 !define PRODUCT_DESCRIPTION "Automatiseret viden, LCA og Beskrivelses-værktøjer"
-!define COPYRIGHT "Copyright © 2023 Koten"
-!define PRODUCT_VERSION "1.0.3.0"
-!define SETUP_VERSION 0.1.23.0
+!define COPYRIGHT "Copyright © 2026 Koten"
+!define PRODUCT_VERSION "2.2.0.0"
+!define SETUP_VERSION 2.2.0.0
 
 # Icons and images
 !define MUI_ICON "koten-black.ico"
@@ -67,8 +67,10 @@ Section "Autodesk Revit 2025"
 	File "2025\Koten.addin"
 	${ReplaceBetween} "<Assembly>" "</Assembly>" "$INSTDIR\2025\Koten.dll" "${ADDIN_DIR}\2025\Koten.addin"
 
+	; Remove files left by an earlier version before copying the new ones
+	RMDir /r "$INSTDIR\2025\"
 	SetOutPath "$INSTDIR\2025\"
-	File "2025\"
+	File "2025\*.*"
 SectionEnd
 
 Section "Autodesk Revit 2026"
@@ -76,8 +78,10 @@ Section "Autodesk Revit 2026"
 	File "2026\Koten.addin"
 	${ReplaceBetween} "<Assembly>" "</Assembly>" "$INSTDIR\2026\Koten.dll" "${ADDIN_DIR}\2026\Koten.addin"
 
+	; Remove files left by an earlier version before copying the new ones
+	RMDir /r "$INSTDIR\2026\"
 	SetOutPath "$INSTDIR\2026\"
-	File "2026\"
+	File "2026\*.*"
 SectionEnd
 
 Section "Autodesk Revit 2027"
@@ -85,8 +89,10 @@ Section "Autodesk Revit 2027"
 	File "2027\Koten.addin"
 	${ReplaceBetween} "<Assembly>" "</Assembly>" "$INSTDIR\2027\Koten.dll" "${ADDIN_DIR}\2027\Koten.addin"
 
+	; Remove files left by an earlier version before copying the new ones
+	RMDir /r "$INSTDIR\2027\"
 	SetOutPath "$INSTDIR\2027\"
-	File "2027\"
+	File "2027\*.*"
 SectionEnd
 
 Section "-hidden section"
