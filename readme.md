@@ -45,8 +45,7 @@ Spørg din IT-afdeling først. Kan du ikke få installeret med administratorrett
 
 ## Hjælp og links
 
-- Vejledninger: [koten.dk/support](https://koten.dk/support)
-- Funktioner: [koten.dk/features](https://koten.dk/features)
+- Hjemmeside og priser: [koten.dk](https://koten.dk)
 - Kontakt: kontakt@koten.dk
 
 ## Bygget med
