@@ -10,13 +10,23 @@ Unicode true
 !define COMPANY_NAME "Koten"
 !define PRODUCT_NAME "Koten"
 !define PRODUCT_DESCRIPTION "Automatiseret viden, LCA og Beskrivelses-værktøjer"
-!define COPYRIGHT "Copyright © 2023 Koten"
-!define PRODUCT_VERSION "1.0.3.0"
-!define SETUP_VERSION 0.1.23.0
+!define COPYRIGHT "Copyright © 2026 Koten"
+!define PRODUCT_VERSION "2.2.0.0"
+!define SETUP_VERSION 2.2.0.0
 
-# Icons and images
-!define MUI_ICON "koten-black.ico"
-!define MUI_UNICON "koten-black.ico"
+# Icons and images: KOTEN mark and colours from app.koten.dk and the Revit theme.
+# Regenerate with: powershell -File branding\make-branding.ps1 -OutDir branding
+!define MUI_ICON "branding\koten.ico"
+!define MUI_UNICON "branding\koten.ico"
+!define MUI_HEADERIMAGE
+!define MUI_HEADERIMAGE_RIGHT
+!define MUI_HEADERIMAGE_BITMAP "branding\header.bmp"
+!define MUI_HEADERIMAGE_UNBITMAP "branding\header.bmp"
+!define MUI_WELCOMEFINISHPAGE_BITMAP "branding\wizard.bmp"
+!define MUI_UNWELCOMEFINISHPAGE_BITMAP "branding\wizard.bmp"
+# Header and welcome/finish pages: Koten forest (#283B30) with white text.
+!define MUI_BGCOLOR "283B30"
+!define MUI_TEXTCOLOR "FFFFFF"
 
 !define ADDIN_DIR "$AppData\Autodesk\Revit\Addins"
 Name "Koten"
@@ -47,6 +57,14 @@ VIAddVersionKey "FileVersion" "${SETUP_VERSION}"
 !define MUI_WELCOMEPAGE_TITLE "Velkommen til Koten!"
 !define MUI_WELCOMEPAGE_TEXT "Koten understøtter flere forskellige versioner af Autodesk. Vælg hvilke(n) version(er) Koten skal installeres for på en af de følgende sider."
 
+# Finish page
+!define MUI_FINISHPAGE_TITLE "Koten er installeret"
+!define MUI_FINISHPAGE_TEXT "Start Revit (eller genstart det, hvis det er åbent). Du finder Koten som en fane i Revit-båndet."
+!define MUI_FINISHPAGE_LINK "Kom godt i gang på koten.dk"
+!define MUI_FINISHPAGE_LINK_LOCATION "${HELPURL}"
+!define MUI_FINISHPAGE_LINK_COLOR "E3D8C1"
+!define MUI_FINISHPAGE_NOREBOOTSUPPORT
+
 ### CODING FOLLOWS! DO NOT CHANGE UNLESS YOU KNOW WHAT YOU ARE DOING ###
 !define MUI_COMPONENTSPAGE_NODESC true
 
@@ -56,6 +74,7 @@ VIAddVersionKey "FileVersion" "${SETUP_VERSION}"
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
+!insertmacro MUI_PAGE_FINISH
 
 # Languages
 !insertmacro MUI_LANGUAGE "Danish"
@@ -67,8 +86,10 @@ Section "Autodesk Revit 2025"
 	File "2025\Koten.addin"
 	${ReplaceBetween} "<Assembly>" "</Assembly>" "$INSTDIR\2025\Koten.dll" "${ADDIN_DIR}\2025\Koten.addin"
 
+	; Remove files left by an earlier version before copying the new ones
+	RMDir /r "$INSTDIR\2025\"
 	SetOutPath "$INSTDIR\2025\"
-	File "2025\"
+	File "2025\*.*"
 SectionEnd
 
 Section "Autodesk Revit 2026"
@@ -76,8 +97,10 @@ Section "Autodesk Revit 2026"
 	File "2026\Koten.addin"
 	${ReplaceBetween} "<Assembly>" "</Assembly>" "$INSTDIR\2026\Koten.dll" "${ADDIN_DIR}\2026\Koten.addin"
 
+	; Remove files left by an earlier version before copying the new ones
+	RMDir /r "$INSTDIR\2026\"
 	SetOutPath "$INSTDIR\2026\"
-	File "2026\"
+	File "2026\*.*"
 SectionEnd
 
 Section "Autodesk Revit 2027"
@@ -85,12 +108,16 @@ Section "Autodesk Revit 2027"
 	File "2027\Koten.addin"
 	${ReplaceBetween} "<Assembly>" "</Assembly>" "$INSTDIR\2027\Koten.dll" "${ADDIN_DIR}\2027\Koten.addin"
 
+	; Remove files left by an earlier version before copying the new ones
+	RMDir /r "$INSTDIR\2027\"
 	SetOutPath "$INSTDIR\2027\"
-	File "2027\"
+	File "2027\*.*"
 SectionEnd
 
 Section "-hidden section"
 	# Write an uninstaller (and Windows registry to register the uninstaller)
+    SetOutPath "$INSTDIR"
+    File "branding\koten.ico"
     writeUninstaller "$INSTDIR\${UNINSTALLER_NAME}"
     
     # Registry information for add/remove programs
@@ -98,8 +125,7 @@ Section "-hidden section"
 	WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${COMPANY_NAME} ${PRODUCT_NAME}" "UninstallString" "$\"$INSTDIR\${UNINSTALLER_NAME}$\""
 	WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${COMPANY_NAME} ${PRODUCT_NAME}" "QuietUninstallString" "$\"$INSTDIR\${UNINSTALLER_NAME}$\" /S"
 	WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${COMPANY_NAME} ${PRODUCT_NAME}" "InstallLocation" "$\"$INSTDIR$\""
-	# No logo yet
-    #WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${COMPANY_NAME} ${PRODUCT_NAME}" "DisplayIcon" "$\"$INSTDIR\logo.ico$\""
+	WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${COMPANY_NAME} ${PRODUCT_NAME}" "DisplayIcon" "$INSTDIR\koten.ico"
 	WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${COMPANY_NAME} ${PRODUCT_NAME}" "Publisher" "$\"${COMPANY_NAME}$\""
 	WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${COMPANY_NAME} ${PRODUCT_NAME}" "HelpLink" "$\"${HELPURL}$\""
 	WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${COMPANY_NAME} ${PRODUCT_NAME}" "URLUpdateInfo" "$\"${UPDATEURL}$\""
@@ -125,6 +151,8 @@ section "Uninstall"
 	RMDir /r "$INSTDIR\2026\"
 	RMDir /r "$INSTDIR\2027\"
  
+	delete "$INSTDIR\koten.ico"
+
 	# Always delete uninstaller as the last action
 	delete "$INSTDIR\${UNINSTALLER_NAME}"
 

@@ -6,7 +6,7 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "Koten/2.1.1": {
+      "Koten/2.2.0": {
         "dependencies": {
           "FuzzySharp": "2.0.2",
           "LiveCharts.NetCore": "0.9.7",
@@ -22,7 +22,8 @@
         "runtime": {
           "lib/net6.0/BouncyCastle.Cryptography.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.3.1.17862"
+            "fileVersion": "2.3.1.17862",
+            "localPath": "BouncyCastle.Cryptography.dll"
           }
         }
       },
@@ -30,7 +31,8 @@
         "runtime": {
           "lib/netcoreapp3.0/Enums.NET.dll": {
             "assemblyVersion": "4.0.0.0",
-            "fileVersion": "4.0.1.0"
+            "fileVersion": "4.0.1.0",
+            "localPath": "Enums.NET.dll"
           }
         }
       },
@@ -38,7 +40,8 @@
         "runtime": {
           "lib/net8.0/ExtendedNumerics.BigDecimal.dll": {
             "assemblyVersion": "2025.1001.2.129",
-            "fileVersion": "2025.1001.2.129"
+            "fileVersion": "2025.1001.2.129",
+            "localPath": "ExtendedNumerics.BigDecimal.dll"
           }
         }
       },
@@ -46,7 +49,8 @@
         "runtime": {
           "lib/netcoreapp2.1/FuzzySharp.dll": {
             "assemblyVersion": "1.0.4.0",
-            "fileVersion": "1.0.4.0"
+            "fileVersion": "1.0.4.0",
+            "localPath": "FuzzySharp.dll"
           }
         }
       },
@@ -54,7 +58,8 @@
         "runtime": {
           "lib/netcoreapp3.1/LiveCharts.dll": {
             "assemblyVersion": "0.9.7.0",
-            "fileVersion": "0.9.7.0"
+            "fileVersion": "0.9.7.0",
+            "localPath": "LiveCharts.dll"
           }
         }
       },
@@ -62,7 +67,8 @@
         "runtime": {
           "lib/netstandard2.0/LogicExtensions.dll": {
             "assemblyVersion": "0.0.3.0",
-            "fileVersion": "0.0.3.0"
+            "fileVersion": "0.0.3.0",
+            "localPath": "LogicExtensions.dll"
           }
         }
       },
@@ -70,7 +76,8 @@
         "runtime": {
           "lib/net6.0/MathNet.Numerics.dll": {
             "assemblyVersion": "5.0.0.0",
-            "fileVersion": "5.0.0.0"
+            "fileVersion": "5.0.0.0",
+            "localPath": "MathNet.Numerics.dll"
           }
         }
       },
@@ -78,7 +85,8 @@
         "runtime": {
           "lib/net6.0/Microsoft.IO.RecyclableMemoryStream.dll": {
             "assemblyVersion": "3.0.0.0",
-            "fileVersion": "3.0.0.0"
+            "fileVersion": "3.0.0.0",
+            "localPath": "Microsoft.IO.RecyclableMemoryStream.dll"
           }
         }
       },
@@ -86,7 +94,8 @@
         "runtime": {
           "lib/net6.0/Newtonsoft.Json.dll": {
             "assemblyVersion": "13.0.0.0",
-            "fileVersion": "13.0.4.30916"
+            "fileVersion": "13.0.4.30916",
+            "localPath": "Newtonsoft.Json.dll"
           }
         }
       },
@@ -104,19 +113,23 @@
         "runtime": {
           "lib/net6.0/NPOI.Core.dll": {
             "assemblyVersion": "2.7.1.0",
-            "fileVersion": "2.7.1.0"
+            "fileVersion": "2.7.1.0",
+            "localPath": "NPOI.Core.dll"
           },
           "lib/net6.0/NPOI.OOXML.dll": {
             "assemblyVersion": "2.7.1.0",
-            "fileVersion": "2.7.1.0"
+            "fileVersion": "2.7.1.0",
+            "localPath": "NPOI.OOXML.dll"
           },
           "lib/net6.0/NPOI.OpenXml4Net.dll": {
             "assemblyVersion": "2.7.1.0",
-            "fileVersion": "2.7.1.0"
+            "fileVersion": "2.7.1.0",
+            "localPath": "NPOI.OpenXml4Net.dll"
           },
           "lib/net6.0/NPOI.OpenXmlFormats.dll": {
             "assemblyVersion": "2.7.1.0",
-            "fileVersion": "2.7.1.0"
+            "fileVersion": "2.7.1.0",
+            "localPath": "NPOI.OpenXmlFormats.dll"
           }
         }
       },
@@ -128,7 +141,8 @@
         "runtime": {
           "lib/net6.0/Npoi.Mapper.dll": {
             "assemblyVersion": "6.2.2.0",
-            "fileVersion": "6.2.2.0"
+            "fileVersion": "6.2.2.0",
+            "localPath": "Npoi.Mapper.dll"
           }
         }
       },
@@ -136,7 +150,8 @@
         "runtime": {
           "lib/netstandard2.0/Octokit.dll": {
             "assemblyVersion": "14.0.0.0",
-            "fileVersion": "14.0.0.0"
+            "fileVersion": "14.0.0.0",
+            "localPath": "Octokit.dll"
           }
         }
       },
@@ -144,7 +159,8 @@
         "runtime": {
           "lib/net6.0/ICSharpCode.SharpZipLib.dll": {
             "assemblyVersion": "1.4.2.13",
-            "fileVersion": "1.4.2.13"
+            "fileVersion": "1.4.2.13",
+            "localPath": "ICSharpCode.SharpZipLib.dll"
           }
         }
       },
@@ -152,7 +168,8 @@
         "runtime": {
           "lib/netcoreapp3.1/SixLabors.Fonts.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.1.0"
+            "fileVersion": "1.0.1.0",
+            "localPath": "SixLabors.Fonts.dll"
           }
         }
       },
@@ -160,14 +177,15 @@
         "runtime": {
           "lib/netcoreapp3.1/SixLabors.ImageSharp.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.1.8.0"
+            "fileVersion": "2.1.8.0",
+            "localPath": "SixLabors.ImageSharp.dll"
           }
         }
       }
     }
   },
   "libraries": {
-    "Koten/2.1.1": {
+    "Koten/2.2.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
